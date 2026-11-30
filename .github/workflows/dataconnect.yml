@@ -43,7 +43,7 @@ jobs:
         env:
           POSTGRES_PASSWORD: password
         options: >-
-          --health-cmd pg_isready
+          --health-cmd "pg_isready -U postgres"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
@@ -186,7 +186,7 @@ jobs:
             set -eux && ./gradlew ${{ (inputs.gradleInfoLog && '--info') || '' }} :firebase-dataconnect:connectedCheck :firebase-dataconnect:connectors:connectedCheck
 
       - uses: actions/upload-artifact@v4
-        if: true
+        if: always()
         with:
           name: logs
           path: "**/*.log"
@@ -194,6 +194,7 @@ jobs:
           compression-level: 9
 
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: gradle_build_reports
           path: firebase-dataconnect/**/build/reports/
