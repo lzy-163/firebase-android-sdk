@@ -9,3 +9,4 @@ class BfpD06FailureTest {
     fail("BFP_D06_CONTROLLED_ANDROID_TEST_FAILURE")
   }
 }
+// Repeat the same controlled failure after Actions was enabled.
